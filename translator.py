@@ -3,7 +3,7 @@ import re
 from langdetect import detect
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 import torch
-from datacleanse import DataCleaner
+from datacleanse import AnnoCleaner, CharCleaner
 
 # Use epitran to solidify two languages - English and German
 # primary class is for direct translation; translating individual words in / outwith dataset

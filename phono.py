@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-
+import polars as pl
 
 # Mathematical engine Z/H's Law and core NLP
 class PhonoEngine():

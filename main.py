@@ -3,12 +3,14 @@ import re
 from langdetect import detect
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 import torch
-from datacleanse import DataCleaner
+from datacleanse import AnnoCleaner, CharCleaner
 from translator import Translator
 
 
 if __name__ == "__main__":
     translator = Translator()
+    anno = AnnoCleaner()
+    char = CharCleaner()
     
     print("\n" + "=" * 40)
     enquiry_text = input("Enter your text: ").strip()
