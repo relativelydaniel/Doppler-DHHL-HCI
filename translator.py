@@ -1,7 +1,7 @@
 import os
 import re
 from langdetect import detect
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM, AutoModelForCausalLM, GenerationConfig, BitsAndBytesConfig
 import torch
 from datacleanse import AnnoCleaner, CharCleaner
 
@@ -10,8 +10,8 @@ from datacleanse import AnnoCleaner, CharCleaner
 
 class Translator():
     def __init__(self):
-        print("Loading translation model (this might take a moment)...")
-        self.model_name = "facebook/nllb-200-distilled-600M" # for direct translation
+        print("Loading Gemma Engine...")
+        self.model_name = "google/gemma-3-4b-it" # for direct translation
         self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
         self.model = AutoModelForSeq2SeqLM.from_pretrained(self.model_name)
         
